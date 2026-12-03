@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, CircleAlert, FileText, Gavel, Menu, Music2, Scale, Search, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, CircleAlert, Eye, FileText, Gavel, Menu, Music2, Scale, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react'
 
 const issues = [
   { id: 'training', number: '01', title: 'Training data', question: 'Can copyrighted music be used to train generative AI?', text: 'The review identifies uncertainty around whether copyrighted music may be sourced and used for training without authorization.' },
@@ -92,8 +92,12 @@ export default function Page() {
       <header className="topbar">
         <a className="wordmark" href="#top" aria-label="The Human Note home"><span className="wordmark-mark"><Music2 size={16} /></span><span>The Human Note</span></a>
         <nav className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Primary navigation">
-          <a href="#questions" onClick={() => setMenuOpen(false)}>The questions</a>
+          <a href="#questions" onClick={() => setMenuOpen(false)}>Why it matters</a>
+          <a href="#landscape" onClick={() => setMenuOpen(false)}>Legal landscape</a>
           <a href="#case" onClick={() => setMenuOpen(false)}>Case study</a>
+          <a href="#themes" onClick={() => setMenuOpen(false)}>The research</a>
+          <a href="#solution" onClick={() => setMenuOpen(false)}>Solution</a>
+          <a href="#conclusion" onClick={() => setMenuOpen(false)}>Conclusion</a>
           <a href="#sources" onClick={() => setMenuOpen(false)}>Sources</a>
         </nav>
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -122,7 +126,7 @@ export default function Page() {
         <div className="matter-grid"><div className="matter-card accent-card"><ShieldCheck size={20} /><h3>Creative ownership</h3><p>Artists’ exclusive ownership of their work is central to preserving the value of human creative labor.</p></div><div className="matter-card"><Scale size={20} /><h3>Legal clarity</h3><p>Existing copyright rules were not written for today’s training practices and generated outputs.</p></div><div className="matter-card"><Music2 size={20} /><h3>Human identity</h3><p>The debate reaches beyond a song: it includes style, voice, authorship, and what it means to be an artist.</p></div><div className="matter-card"><CircleAlert size={20} /><h3>Livelihoods</h3><p>Musicians rely on creative ownership for their businesses and professional lives.</p></div></div>
       </section>
 
-      <section className="content-section issue-section" id="landscape"><div className="section-kicker">02 · The legal landscape</div><div className="section-heading-row"><div><h2 id="issue-heading">Five questions, no easy answers.</h2><p className="section-subtitle">Select a question to see how the review frames the uncertainty.</p></div><span className="issue-index">{selectedIssue.number} / 05</span></div><div className="issue-explorer"><div className="issue-list" role="tablist" aria-label="Legal questions">{issues.map((issue) => <button key={issue.id} className={activeIssue === issue.id ? 'issue-tab active' : 'issue-tab'} onPointerDown={() => setActiveIssue(issue.id)} role="tab" aria-selected={activeIssue === issue.id}><span>{issue.number}</span><strong>{issue.title}</strong><ArrowUpRight size={16} /></button>)}</div><article className="issue-detail" role="tabpanel"><div className="detail-icon"><Gavel size={24} /></div><div><h3>{selectedIssue.question}</h3><p>{selectedIssue.text}</p><div className="status-note"><span className="status-dot" /> Literature review signal: unresolved legal question</div></div></article></div></section>
+      <section className="content-section issue-section" id="landscape"><div className="section-kicker">02 · The legal landscape</div><div className="section-heading-row"><div><h2 id="issue-heading">Five questions, no easy answers.</h2><p className="section-subtitle">Select a question to see how the review frames the uncertainty.</p></div><span className="issue-index">{selectedIssue.number} / 05</span></div><div className="issue-explorer"><div className="issue-list" role="tablist" aria-label="Legal questions">{issues.map((issue) => <button key={issue.id} className={activeIssue === issue.id ? 'issue-tab active' : 'issue-tab'} onClick={() => setActiveIssue(issue.id)} role="tab" aria-selected={activeIssue === issue.id}><span>{issue.number}</span><strong>{issue.title}</strong><ArrowUpRight size={16} /></button>)}</div><article className="issue-detail" role="tabpanel"><div className="detail-icon"><Gavel size={24} /></div><div><h3>{selectedIssue.question}</h3><p>{selectedIssue.text}</p><div className="status-note"><span className="status-dot" /> Literature review signal: unresolved legal question</div></div></article></div></section>
 
       <section className="case-section" id="case"><div className="case-top"><div><div className="section-kicker">03 · Primary case study</div><h2>UMG Recordings, Inc.<br /><em>v. Suno, Inc.</em></h2></div><div className="case-stamp"><Gavel size={18} /><span>Complaint<br />June 24, 2024</span></div></div><div className="case-body"><div className="case-summary"><p className="lead">A case that makes the review’s central tension tangible: how should existing copyright law apply to a dramatically shifted music-industry landscape?</p><p>The literature review describes major music companies coming together through the Recording Industry Association of America (RIAA) to sue generative AI company Suno. The complaint accused Suno of copying and using copyrighted music without proper authorization.</p><div className="case-callout"><span>Why it matters</span><strong>The dispute connects training data, authorization, and the practical limits of existing copyright law.</strong></div></div><div className="timeline" aria-label="Case study timeline"><div className="timeline-line" /><div className="timeline-item"><span className="timeline-dot" /><div><small>Industry context</small><p>Generative AI rapidly enters music creation and distribution.</p></div></div><div className="timeline-item"><span className="timeline-dot active" /><div><small>June 24, 2024</small><p>UMG Recordings, Inc. et al. v. Suno, Inc. complaint filed in the U.S. District Court for the District of Massachusetts.</p></div></div><div className="timeline-item"><span className="timeline-dot" /><div><small>Open question</small><p>The case illustrates the difficulty of applying current law to AI training and output.</p></div></div></div></div></section>
 
@@ -168,9 +172,48 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="path-section"><div className="path-copy"><div className="section-kicker">05 · From law to life</div><h2>What does this mean for a musician?</h2><p>Follow the chain of questions the review brings into view. Each step moves from a creative act to the legal and professional stakes around it.</p></div><div className="pathway"><div className="path-step"><span>01</span><div><strong>A musician creates</strong><small>An original song, sound, voice, or style.</small></div></div><ArrowDown className="path-arrow" size={18} /><div className="path-step"><span>02</span><div><strong>A system learns</strong><small>Training data and authorization become central questions.</small></div></div><ArrowDown className="path-arrow" size={18} /><div className="path-step"><span>03</span><div><strong>An output appears</strong><small>Ownership, similarity, and authorship are contested.</small></div></div><ArrowDown className="path-arrow" size={18} /><div className="path-step final"><span>04</span><div><strong>The law catches up</strong><small>New protections may be needed to preserve creative livelihoods.</small></div></div></div></section>
+      <section className="content-section solution-section" id="solution">
+        <div className="section-kicker">05 · Proposed solution</div>
+        <h2>A human-centered path forward.</h2>
+        <p className="section-lead">Shroff <a href="#source-5" onClick={() => openSource('5')}>[5]</a> examines musicians&apos; perspectives on generative AI and finds that artists&apos; voices are often excluded from discussions about AI development and copyright regulation. The proposal is a human-centered framework in which AI development prioritizes artist participation, transparency, and creative rights rather than technological and commercial interests alone.</p>
+        <div className="pillar-grid">
+          <article className="pillar-card"><Users size={20} /><h3>Stakeholder collaboration</h3><p>Greater communication among musicians, AI developers, record labels, and policymakers, so artists&apos; interests shape how the technology is built.</p></article>
+          <article className="pillar-card"><Eye size={20} /><h3>Transparency &amp; artist control</h3><p>Disclosure of the datasets used to train AI models, and mechanisms that let musicians opt out of having their copyrighted works used for training.</p></article>
+          <article className="pillar-card"><Scale size={20} /><h3>Fair application of fair use</h3><p>Applying copyright&apos;s fair use doctrine in a way that balances technological innovation with protections for human creators.</p></article>
+        </div>
+      </section>
 
-      <section className="content-section sources-section" id="sources"><div className="section-heading-row"><div><div className="section-kicker">06 · Works cited</div><h2>Read the source trail.</h2><p className="section-subtitle">Eight sources anchor this review. Search or expand one to see its role.</p></div><div className="search-box"><Search size={16} /><input aria-label="Search sources" placeholder="Search sources" value={query} onChange={(e) => setQuery(e.target.value)} /></div></div><div className="source-list">{filteredSources.map((source) => <div className={expandedSource === source[0] ? 'source-row expanded' : 'source-row'} id={`source-${source[0]}`} key={source[0]}><button className="source-trigger" onPointerDown={() => setExpandedSource(expandedSource === source[0] ? '' : source[0])} aria-expanded={expandedSource === source[0]}><span className="source-number">{source[0]}</span><span className="source-main"><strong>{source[1]}</strong><span>{source[2]}</span></span><span className="source-year">{source[3]}</span><ChevronDown className="chevron" size={18} /></button>{expandedSource === source[0] && <div className="source-detail"><p>{source[4]}</p>{source[5] && <a href={source[5]} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a>}</div>}</div>)}</div></section>
+      <section className="content-section conclusion-section" id="conclusion">
+        <div className="section-kicker">06 · Conclusion</div>
+        <h2>What musicians should take away.</h2>
+        <div className="conclusion-grid">
+          <div>
+            <h3 className="block-label">Key takeaways</h3>
+            <ul className="takeaway-list">
+              <li>A human-centered approach to music generative AI must be enforced.</li>
+              <li>Companies should be held accountable.</li>
+              <li>Musicians should be included in the conversation.</li>
+              <li>Improving the human experience should be the guiding principle of AI development.</li>
+            </ul>
+          </div>
+          <figure className="author-note">
+            <figcaption className="block-label">Author&apos;s note</figcaption>
+            <blockquote>
+              <p>Musicians should be informed about the state of technology and the state of the law that directly pertains to them. There should be more resources available to help them stay informed, and more ways for the conversation to extend beyond conglomerates in court. Above all, music must continue to be revolutionary regardless of financial incentive.</p>
+            </blockquote>
+            <p className="author-signature">— Muhammad Tokhi</p>
+          </figure>
+        </div>
+        <div className="status-panel">
+          <div className="status-copy">
+            <h3 className="block-label">Where things stand now</h3>
+            <p>UMG and Sony have filed a second lawsuit against Suno. Filed September 18, it alleges infringement involving approximately 60,202 additional sound recordings, and raises the question of whether later models trained on AI-generated audio from earlier models can inherit the legal problems of the original training data.</p>
+          </div>
+          <a className="text-link" href="#case">Read the case study <ArrowUpRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="content-section sources-section" id="sources"><div className="section-heading-row"><div><div className="section-kicker">07 · Works cited</div><h2>Read the source trail.</h2><p className="section-subtitle">Eight sources anchor this review. Search or expand one to see its role.</p></div><div className="search-box"><Search size={16} /><input aria-label="Search sources" placeholder="Search sources" value={query} onChange={(e) => setQuery(e.target.value)} /></div></div><div className="source-list">{filteredSources.map((source) => <div className={expandedSource === source[0] ? 'source-row expanded' : 'source-row'} id={`source-${source[0]}`} key={source[0]}><button className="source-trigger" onClick={() => setExpandedSource(expandedSource === source[0] ? '' : source[0])} aria-expanded={expandedSource === source[0]}><span className="source-number">{source[0]}</span><span className="source-main"><strong>{source[1]}</strong><span>{source[2]}</span></span><span className="source-year">{source[3]}</span><ChevronDown className="chevron" size={18} /></button>{expandedSource === source[0] && <div className="source-detail"><p>{source[4]}</p>{source[5] && <a href={source[5]} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a>}</div>}</div>)}</div></section>
 
       <footer className="footer"><div className="wordmark"><span className="wordmark-mark"><Music2 size={16} /></span><span>The Human Note</span></div><p>An interactive reading of <em>Copyright Law and Protections for Musicians in the Era of Generative AI</em>.</p><span className="footer-note">Prepared for CMPE 294 · 6 October 2026</span></footer>
     </main>
