@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from 'react'
 import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, CircleAlert, Eye, FileText, Gavel, Menu, Music2, Scale, Search, ShieldCheck, Sparkles, Users, X } from 'lucide-react'
+import { CaseTimeline } from '@/components/case-timeline'
+import { ThemeCarousel } from '@/components/theme-carousel'
 
 const issues = [
   { id: 'training', number: '01', title: 'Training data', question: 'Can copyrighted music be used to train generative AI?', text: 'There is uncertainty around whether copyrighted music may be sourced and used for training without authorization.' },
@@ -78,12 +80,11 @@ const themes = [
 export default function Page() {
   const [activeIssue, setActiveIssue] = useState('training')
   const [expandedSource, setExpandedSource] = useState('8')
-  const [openThemes, setOpenThemes] = useState<string[]>(['A'])
+  const [selectedMatter, setSelectedMatter] = useState(0)
   const [query, setQuery] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const selectedIssue = issues.find((issue) => issue.id === activeIssue) ?? issues[0]
   const filteredSources = useMemo(() => sources.filter((source) => source.join(' ').toLowerCase().includes(query.toLowerCase())), [query])
-  const toggleTheme = (themeId: string) => setOpenThemes((current) => current.includes(themeId) ? current.filter((id) => id !== themeId) : [...current, themeId])
   const openSource = (sourceId: string) => {
     setQuery('')
     setExpandedSource(sourceId)
@@ -126,49 +127,28 @@ export default function Page() {
 
       <section className="content-section two-column" id="questions">
         <div className="section-intro"><div className="section-kicker">01 · Start here</div><h2>Why this matters</h2><p>Generative AI is advancing far faster than the legal system can keep up. Training large models on vast amounts of music, once impossible, is now affordable, and apps like Suno let anyone describe a song in plain English and get back a complete, studio-quality track. The question is no longer what happens when we get there. We are already there.</p><p className="muted">Here’s what’s at stake, and what the law hasn’t settled yet.</p></div>
-        <div className="matter-grid"><div className="matter-card accent-card"><ShieldCheck size={20} /><h3>Creative ownership</h3><p>Artists’ exclusive ownership of their work is central to preserving the value of human creative labor.</p></div><div className="matter-card"><Scale size={20} /><h3>Legal clarity</h3><p>Existing copyright rules were not written for today’s training practices and generated outputs.</p></div><div className="matter-card"><Music2 size={20} /><h3>Human identity</h3><p>The debate reaches beyond a song: it includes style, voice, authorship, and what it means to be an artist.</p></div><div className="matter-card"><CircleAlert size={20} /><h3>Money</h3><p>How can musicians make a living when their work can be outsourced to a machine?</p></div></div>
+        <div className="matter-grid">
+          <button type="button" className={selectedMatter === 0 ? 'matter-card accent-card' : 'matter-card'} aria-pressed={selectedMatter === 0} onClick={() => setSelectedMatter(0)}><ShieldCheck size={20} /><span className="matter-title">Creative ownership</span><span className="matter-text">Artists’ exclusive ownership of their work is central to preserving the value of human creative labor.</span></button>
+          <button type="button" className={selectedMatter === 1 ? 'matter-card accent-card' : 'matter-card'} aria-pressed={selectedMatter === 1} onClick={() => setSelectedMatter(1)}><Scale size={20} /><span className="matter-title">Legal clarity</span><span className="matter-text">Existing copyright rules were not written for today’s training practices and generated outputs.</span></button>
+          <button type="button" className={selectedMatter === 2 ? 'matter-card accent-card' : 'matter-card'} aria-pressed={selectedMatter === 2} onClick={() => setSelectedMatter(2)}><Music2 size={20} /><span className="matter-title">Human identity</span><span className="matter-text">The debate reaches beyond a song: it includes style, voice, authorship, and what it means to be an artist.</span></button>
+          <button type="button" className={selectedMatter === 3 ? 'matter-card accent-card' : 'matter-card'} aria-pressed={selectedMatter === 3} onClick={() => setSelectedMatter(3)}><CircleAlert size={20} /><span className="matter-title">Money</span><span className="matter-text">How can musicians make a living when their work can be outsourced to a machine?</span></button>
+        </div>
       </section>
 
       <section className="content-section issue-section" id="landscape"><div className="section-kicker">02 · The legal landscape</div><div className="section-heading-row"><div><h2 id="issue-heading">Five questions, no easy answers.</h2><p className="section-subtitle">Select a question to see where the law stands.</p></div><span className="issue-index">{selectedIssue.number} / 05</span></div><div className="issue-explorer"><div className="issue-list" role="tablist" aria-label="Legal questions">{issues.map((issue) => <button key={issue.id} className={activeIssue === issue.id ? 'issue-tab active' : 'issue-tab'} onClick={() => setActiveIssue(issue.id)} role="tab" aria-selected={activeIssue === issue.id}><span>{issue.number}</span><strong>{issue.title}</strong><ArrowUpRight size={16} /></button>)}</div><article className="issue-detail" role="tabpanel"><div className="detail-icon"><Gavel size={24} /></div><div><h3>{selectedIssue.question}</h3><p>{selectedIssue.text}</p><div className="status-note"><span className="status-dot" /> Status: unresolved legal question</div></div></article></div></section>
 
-      <section className="case-section" id="case"><div className="case-top"><div><div className="section-kicker">03 · Primary case study</div><h2>UMG Recordings, Inc.<br /><em>v. Suno, Inc.</em></h2></div><div className="case-stamp"><Gavel size={18} /><span>Complaint<br />June 24, 2024</span></div></div><div className="case-facts"><div className="case-facts-head"><span className="block-label">Case facts</span>{cite('8')}</div><dl className="case-facts-grid"><div><dt>Filed</dt><dd>June 24, 2024</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div><div><dt>Court</dt><dd>U.S. District Court for the District of Massachusetts</dd></div><div><dt>Plaintiffs</dt><dd>Major record labels including Universal Music Group (UMG), Sony Music Entertainment, and Warner Music Group affiliates</dd></div><div><dt>Defendant</dt><dd>Suno, Inc., which develops AI software that generates music from text prompts</dd></div><div><dt>Primary legal issue</dt><dd>Whether training generative AI on copyrighted sound recordings without permission constitutes copyright infringement</dd></div></dl></div><div className="case-body"><div className="case-summary"><p className="lead">A case that makes the central tension tangible: how should existing copyright law apply to a dramatically shifted music industry?</p><p>In June 2024, major record labels, coordinated through the Recording Industry Association of America (RIAA), sued generative AI company Suno, accusing it of copying copyrighted music without authorization to train its models.</p><div className="case-callout"><span>Why it matters</span><strong>The outcome could set the precedent for whether training AI on copyrighted music is legal under fair use, and future cases may look to it for years to come.</strong></div></div><div className="timeline" aria-label="Case study timeline"><div className="timeline-line" /><div className="timeline-item"><span className="timeline-dot active" /><div><small>June 24, 2024</small><p>UMG Recordings, Inc. et al. v. Suno, Inc. complaint filed in the U.S. District Court for the District of Massachusetts. {cite('8')}</p></div></div><div className="timeline-item"><span className="timeline-dot" /><div><small>November 25, 2025</small><p>Warner Music Group settles with Suno and signs a licensing partnership; financial terms were not disclosed. {cite('9')}</p></div></div><div className="timeline-item"><span className="timeline-dot" /><div><small>September 18, 2026</small><p>UMG and Sony file a second suit asserting 60,202 more sound recordings, arguing that Suno&apos;s v6 model, trained partly on user interactions with earlier models, inherits the problems of the original training data. {cite('10')}</p></div></div><div className="timeline-item"><span className="timeline-dot" /><div><small>Open question</small><p>The original case is still ongoing.</p></div></div></div></div><h3 className="block-label case-arguments-label">Key arguments</h3><div className="case-arguments"><article className="argument-card"><h3>The record labels</h3><p>Suno copied copyrighted sound recordings without authorization to train its AI music-generation models, violating the labels&apos; exclusive reproduction rights under the Copyright Act and commercially exploiting artists&apos; work without compensation.</p></article><article className="argument-card"><h3>Suno</h3><p>Suno acknowledges using copyrighted recordings in training but argues this is fair use. Its position is that AI training is transformative, because the model learns musical patterns to generate new works rather than distributing copies of existing recordings.</p></article></div><aside className="fair-use-box" aria-labelledby="fair-use-heading"><h3 id="fair-use-heading" className="block-label">What is fair use?</h3><p>A doctrine in Section 107 of the Copyright Act (17 U.S.C. § 107) that allows use of copyrighted material without permission in certain circumstances. It balances two interests: copyright protection (creators&apos; exclusive rights to reproduce, distribute, and profit from their work) and the public interest (uses such as criticism, commentary, education, research, and some creative expression). Example: a film critic showing short clips of a movie to analyze its cinematography. {cite('3')}</p></aside></section>
+      <section className="case-section" id="case"><div className="case-top"><div><div className="section-kicker">03 · Primary case study</div><h2>UMG Recordings, Inc.<br /><em>v. Suno, Inc.</em></h2></div><div className="case-stamp"><Gavel size={18} /><span>Complaint<br />June 24, 2024</span></div></div><div className="case-facts"><div className="case-facts-head"><span className="block-label">Case facts</span>{cite('8')}</div><dl className="case-facts-grid"><div><dt>Filed</dt><dd>June 24, 2024</dd></div><div><dt>Status</dt><dd>Ongoing</dd></div><div><dt>Court</dt><dd>U.S. District Court for the District of Massachusetts</dd></div><div><dt>Plaintiffs</dt><dd>Major record labels including Universal Music Group (UMG), Sony Music Entertainment, and Warner Music Group affiliates</dd></div><div><dt>Defendant</dt><dd>Suno, Inc., which develops AI software that generates music from text prompts</dd></div><div><dt>Primary legal issue</dt><dd>Whether training generative AI on copyrighted sound recordings without permission constitutes copyright infringement</dd></div></dl></div><div className="case-body"><div className="case-summary"><p className="lead">A case that makes the central tension tangible: how should existing copyright law apply to a dramatically shifted music industry?</p><p>In June 2024, major record labels, coordinated through the Recording Industry Association of America (RIAA), sued generative AI company Suno, accusing it of copying copyrighted music without authorization to train its models.</p><div className="case-callout"><span>Why it matters</span><strong>The outcome could set the precedent for whether training AI on copyrighted music is legal under fair use, and future cases may look to it for years to come.</strong></div></div><CaseTimeline items={[
+  { date: 'June 24, 2024', text: <>UMG Recordings, Inc. et al. v. Suno, Inc. complaint filed in the U.S. District Court for the District of Massachusetts. {cite('8')}</> },
+  { date: 'November 25, 2025', text: <>Warner Music Group settles with Suno and signs a licensing partnership; financial terms were not disclosed. {cite('9')}</> },
+  { date: 'September 18, 2026', text: <>UMG and Sony file a second suit asserting 60,202 more sound recordings, arguing that Suno&apos;s v6 model, trained partly on user interactions with earlier models, inherits the problems of the original training data. {cite('10')}</> },
+  { date: 'Open question', text: <>The original case is still ongoing.</> },
+]} /></div><h3 className="block-label case-arguments-label">Key arguments</h3><div className="case-arguments"><article className="argument-card"><h3>The record labels</h3><p>Suno copied copyrighted sound recordings without authorization to train its AI music-generation models, violating the labels&apos; exclusive reproduction rights under the Copyright Act and commercially exploiting artists&apos; work without compensation.</p></article><article className="argument-card"><h3>Suno</h3><p>Suno acknowledges using copyrighted recordings in training but argues this is fair use. Its position is that AI training is transformative, because the model learns musical patterns to generate new works rather than distributing copies of existing recordings.</p></article></div><aside className="fair-use-box" aria-labelledby="fair-use-heading"><h3 id="fair-use-heading" className="block-label">What is fair use?</h3><p>A doctrine in Section 107 of the Copyright Act (17 U.S.C. § 107) that allows use of copyrighted material without permission in certain circumstances. It balances two interests: copyright protection (creators&apos; exclusive rights to reproduce, distribute, and profit from their work) and the public interest (uses such as criticism, commentary, education, research, and some creative expression). Example: a film critic showing short clips of a movie to analyze its cinematography. {cite('3')}</p></aside></section>
 
       <section className="content-section" id="themes">
         <div className="section-kicker">04 · The conversation</div>
         <h2>What the research says.</h2>
         <p className="section-subtitle">Four themes from the literature, and what each one means for musicians&apos; protection under current law.</p>
-        <div className="theme-grid">
-          {themes.map((theme) => {
-            const isOpen = openThemes.includes(theme.id)
-            const buttonId = `theme-button-${theme.id}`
-            const panelId = `theme-panel-${theme.id}`
-            return (
-              <article className={isOpen ? 'theme-card expanded' : 'theme-card'} key={theme.id}>
-                <div className="theme-head">
-                  <span className="theme-number">{theme.id}</span>
-                  <span className="verdict-tag">{theme.verdict}</span>
-                </div>
-                <h3 className="theme-title">
-                  <button id={buttonId} className="theme-trigger" type="button" onClick={() => toggleTheme(theme.id)} aria-expanded={isOpen} aria-controls={panelId}>
-                    <span>{theme.title}</span>
-                    <ChevronDown className="chevron" size={18} />
-                  </button>
-                </h3>
-                <p className="theme-cites">Sources {theme.cites.map((cite, index) => (<span key={cite}>{index > 0 && ', '}<a href={`#source-${cite}`} onClick={() => openSource(cite)}>[{cite}]</a></span>))}</p>
-                <div className="theme-panel" id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen}>
-                  <dl className="theme-parts">
-                    {theme.parts.map((part) => (
-                      <div key={part.label}>
-                        <dt>{part.label}</dt>
-                        <dd>{part.text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </article>
-            )
-          })}
-        </div>
+        <ThemeCarousel themes={themes} onSourceSelect={openSource} />
         <div className="answer-callout">
           <h3 className="answer-label" id="the-answer">The answer</h3>
           <p className="answer-text">Current U.S. copyright law provides a foundational level of protection for musicians, but unresolved questions about AI training, fair use, artist consent, and enforcement mean existing protections are not yet sufficient to address generative AI comprehensively.</p>
